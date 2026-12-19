@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostic Windows 10 et 11 – Outil gratuit</title>
+<meta name="description" content="Identifiez les causes possibles des lenteurs, pannes de démarrage, problèmes Wi-Fi, imprimantes et logiciels malveillants sous Windows.">
+<link rel="canonical" href="https://dpannpc.github.io/diagnostic-windows/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F2F5F8;color:#06294D;font-family:Arial,sans-serif;line-height:1.6}
+header{background:#06294D;color:white;text-align:center;padding:35px 20px}
+header h1{font-size:30px;margin:0 0 10px}
+main{max-width:850px;margin:25px auto;padding:0 16px}
+.card{background:white;border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 3px 14px #06294d12}
+h2{font-size:24px;line-height:1.3}
+select{width:100%;padding:14px;font-size:17px;border:1px solid #b5c3d0;border-radius:6px;color:#06294D;background:white;margin:10px 0}
+label.step{display:flex;align-items:flex-start;gap:12px;padding:12px;background:#F2F5F8;border-radius:7px;margin:10px 0;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;flex-shrink:0;accent-color:#06294D}
+.note{background:#fff3e4;border-left:4px solid #F79015;padding:15px;margin-top:20px}
+progress{width:100%;height:12px;accent-color:#F79015}
+a{color:#06294D;font-weight:bold}
+button{background:#06294D;color:white;padding:12px 20px;border:0;border-radius:6px;cursor:pointer;font-size:16px;margin-top:12px}
+footer{text-align:center;padding:20px;color:#425870;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:600px){header h1{font-size:25px}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Diagnostic Windows 10 et 11</h1>
+<p>Identifiez l'origine possible de votre problème informatique.</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>Quel problème rencontrez-vous ?</h2>
+
+<label for="problem">Sélectionnez un symptôme :</label>
+
+<select id="problem">
+<option value="slow">Mon ordinateur est lent</option>
+<option value="boot">Mon ordinateur ne démarre plus</option>
+<option value="wifi">Ma connexion Internet fonctionne mal</option>
+<option value="printer">Mon imprimante ne fonctionne plus</option>
+<option value="virus">Je soupçonne un virus</option>
+</select>
+
+<p id="status" role="status"></p>
+<progress id="progress" value="0" max="4"></progress>
+</div>
+
+<section class="card diagnostic" id="slow">
+<h2>Ordinateur lent</h2>
+<p>Les ralentissements peuvent provenir du stockage, de la mémoire, des applications ou du matériel.</p>
+
+<label class="step"><input type="checkbox">
+Ouvrez le Gestionnaire des tâches avec Ctrl + Maj + Échap.
+</label>
+
+<label class="step"><input type="checkbox">
+Identifiez les applications qui utilisent beaucoup de processeur, de mémoire ou de disque.
+</label>
+
+<label class="step"><input type="checkbox">
+Vérifiez l'espace disponible sur le disque système.
+</label>
+
+<label class="step"><input type="checkbox">
+Examinez les applications lancées automatiquement au démarrage.
+</label>
+
+<div class="note">Évitez les logiciels d'optimisation automatique et les modifications du registre sans diagnostic préalable.</div>
+</section>
+
+<section class="card diagnostic" id="boot">
+<h2>Problème de démarrage</h2>
+<p>Commencez par différencier une panne d'alimentation d'un problème de démarrage de Windows.</p>
+
+<label class="step"><input type="checkbox">
+Vérifiez les câbles et l'alimentation électrique.
+</label>
+
+<label class="step"><input type="checkbox">
+Contrôlez si l'écran affiche un message d'erreur.
+</label>
+
+<label class="step"><input type="checkbox">
+Débranchez les périphériques USB non indispensables.
+</label>
+
+<label class="step"><input type="checkbox">
+Notez précisément les symptômes et les éventuels codes d'erreur.
+</label>
+
+<div class="note">Ne réinitialisez pas Windows sans avoir vérifié vos possibilités de sauvegarde et de récupération.</div>
+</section>
+
+<section class="card diagnostic" id="wifi">
+<h2>Connexion Internet instable</h2>
+<p>Il faut déterminer si le problème concerne le PC, le réseau local ou le fournisseur Internet.</p>
+
+<label class="step"><input type="checkbox">
+Testez la connexion sur un autre appareil.
+</label>
+
+<label class="step"><input type="checkbox">
+Vérifiez que le Wi-Fi est activé et connecté au bon réseau.
+</label>
+
+<label class="step"><input type="checkbox">
+Rapprochez temporairement l'ordinateur de la box.
+</label>
+
+<label class="step"><input type="checkbox">
+Redémarrez votre box si cela ne risque pas d'interrompre un service indispensable.
+</label>
+
+<div class="note">Si plusieurs appareils rencontrent le même problème, la box ou la ligne Internet peut être en cause.</div>
+</section>
+
+<section class="card diagnostic" id="printer">
+<h2>Imprimante bloquée</h2>
+<p>Une panne d'impression peut être liée à la connexion, au pilote ou à la file d'attente.</p>
+
+<label class="step"><input type="checkbox">
+Vérifiez le papier, les consommables et les messages affichés.
+</label>
+
+<label class="step"><input type="checkbox">
+Contrôlez la connexion USB ou Wi-Fi.
+</label>
+
+<label class="step"><input type="checkbox">
+Examinez la file d'attente dans les paramètres Windows.
+</label>
+
+<label class="step"><input type="checkbox">
+Essayez d'imprimer une page de test.
+</label>
+
+<div class="note">Téléchargez les pilotes uniquement depuis le site officiel du fabricant.</div>
+</section>
+
+<section class="card diagnostic" id="virus">
+<h2>Suspicion de logiciel malveillant</h2>
+<p>Publicités inhabituelles, redirections et alertes inattendues peuvent nécessiter des vérifications de sécurité.</p>
+
+<label class="step"><input type="checkbox">
+N'appelez aucun numéro figurant dans une alerte suspecte.
+</label>
+
+<label class="step"><input type="checkbox">
+Vérifiez les applications et extensions de navigateur inconnues.
+</label>
+
+<label class="step"><input type="checkbox">
+Ouvrez l'application officielle Sécurité Windows.
+</label>
+
+<label class="step"><input type="checkbox">
+Lancez une analyse antivirus.
+</label>
+
+<div class="note">En cas de suspicion de compromission active, déconnectez le PC d'Internet et évitez d'y saisir des informations sensibles.</div>
+</section>
+
+<div class="card">
+<button id="reset" type="button">Réinitialiser les vérifications</button>
+<h2>À propos de cet outil</h2>
+<p>Ce questionnaire gratuit aide à effectuer les premières vérifications. Il ne peut pas confirmer une panne matérielle ni analyser automatiquement votre ordinateur.</p>
+
+<p>Il est proposé par <a href="https://www.dpannpc.fr/">Dpann PC</a>, spécialiste de l'assistance informatique à domicile depuis 2011.</p>
+
+<p>Documentation complémentaire :
+<a href="https://support.microsoft.com/fr-fr/windows">Support officiel Microsoft Windows</a>.</p>
+</div>
+
+</main>
+
+<footer>
+Projet open source – Licence MIT
+</footer>
+
+<script>
+const problem=document.getElementById("problem");
+const sections=document.querySelectorAll(".diagnostic");
+const progress=document.getElementById("progress");
+const status=document.getElementById("status");
+
+function update(){
+const active=document.getElementById(problem.value);
+sections.forEach(s=>s.hidden=s!==active);
+const total=active.querySelectorAll("input").length;
+const done=active.querySelectorAll("input:checked").length;
+progress.max=total;
+progress.value=done;
+status.textContent=done+" vérification(s) sur "+total+" effectuée(s)."+
+(done===total?" Si le problème persiste, un diagnostic approfondi peut être nécessaire.":"");
+}
+
+problem.addEventListener("change",update);
+sections.forEach(s=>s.addEventListener("change",update));
+
+document.getElementById("reset").addEventListener("click",()=>{
+document.querySelectorAll(".diagnostic input").forEach(i=>i.checked=false);
+update();
+});
+
+update();
+</script>
+
+</body>
+</html>
